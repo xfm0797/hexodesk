@@ -22,7 +22,7 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version: '1.24.x'
           cache: true
 
       - name: 运行 Go 单元测试
@@ -53,7 +53,7 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version: '1.24.x'
           cache: true
 
       - name: 安装 Linux 构建依赖
