@@ -1,0 +1,22 @@
+{
+  "name": "HexoDesk",
+  "outputfilename": "HexoDesk",
+  "frontend:dir": "./frontend",
+  "wailsjsdir": "./frontend/wailsjs",
+  "frontend:install": "",
+  "frontend:build": "",
+  "frontend:dev:serverUrl": "",
+  "author": {
+    "name": "HexoDesk Team",
+    "email": "hexodesk@example.com"
+  },
+  "license": "MIT",
+  "assetdir": "./frontend/dist",
+  "info": {
+    "companyName": "HexoDesk",
+    "productName": "HexoDesk",
+    "productVersion": "1.0.0",
+    "copyright": "Copyright © 2026 HexoDesk",
+    "comments": "Hexo 博客桌面管理器"
+  }
+}
