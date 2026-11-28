@@ -71,7 +71,18 @@ jobs:
 
       - name: 构建（macOS）
         if: matrix.os == 'macos-latest'
-        run: wails build -clean -platform ${{ matrix.platform }}
+        run: |
+          set -o pipefail
+          wails build -clean -platform ${{ matrix.platform }} 2>&1 | tee wails-macos.log
+
+      - name: 输出 macOS 构建日志（失败时）
+        if: failure() && matrix.os == 'macos-latest'
+        run: |
+          python3 - <<'EOF'
+          tail = open('wails-macos.log', encoding='utf-8', errors='replace').read().splitlines()[-80:]
+          msg = '\n'.join(tail).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f"::error title=macOS 构建失败::{msg}")
+          EOF
 
       - name: 构建（Linux）
         if: matrix.os == 'ubuntu-24.04'
